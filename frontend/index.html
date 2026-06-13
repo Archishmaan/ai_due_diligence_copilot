@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Due Diligence Copilot | AI RAG Platform</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i data-lucide="shield-check"></i>
+                </div>
+                <h2>DD-Copilot</h2>
+            </div>
+            
+            <div class="settings-section">
+                <h3><i data-lucide="sliders"></i> RAG Settings</h3>
+                <div class="form-group">
+                    <label for="model-select">LLM Model</label>
+                    <div class="select-wrapper">
+                        <select id="model-select">
+                            <option value="llama3" selected>Llama 3 (8B)</option>
+                            <option value="qwen2.5-coder:7b">Qwen 2.5 Coder (7B)</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="select-arrow"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="document-section">
+                <div class="doc-header">
+                    <h3><i data-lucide="files"></i> Documents</h3>
+                    <span id="doc-count" class="badge">0</span>
+                </div>
+                
+                <div class="upload-zone" id="upload-zone">
+                    <input type="file" id="file-input" multiple accept=".pdf,.txt" style="display: none;">
+                    <i data-lucide="upload-cloud" class="upload-icon"></i>
+                    <p class="upload-text">Drag & drop files or <span class="highlight">browse</span></p>
+                    <p class="upload-subtext">Supports PDF, TXT</p>
+                </div>
+
+                <div class="doc-list" id="doc-list">
+                    <!-- Dynamic Document Items Go Here -->
+                    <div class="empty-docs">
+                        <i data-lucide="folder-open"></i>
+                        <p>No documents uploaded</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="status-footer">
+                <div class="status-indicator online"></div>
+                <span>Connected to Ollama</span>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <header class="workspace-header">
+                <div class="header-left">
+                    <span class="eyebrow">Enterprise Intelligence</span>
+                    <h1>Due Diligence RAG Platform</h1>
+                </div>
+                <div class="header-right">
+                    <div class="tabs-nav">
+                        <button class="tab-btn active" data-tab="summary-tab">
+                            <i data-lucide="file-text"></i> Executive Summary
+                        </button>
+                        <button class="tab-btn" data-tab="risks-tab">
+                            <i data-lucide="alert-triangle"></i> Risk Assessment
+                        </button>
+                        <button class="tab-btn" data-tab="growth-tab">
+                            <i data-lucide="trending-up"></i> Growth Opportunities
+                        </button>
+                        <button class="tab-btn" data-tab="chat-tab">
+                            <i data-lucide="messages-square"></i> Interactive Chat
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="workspace-content">
+                <!-- Executive Summary Tab -->
+                <div class="tab-content active" id="summary-tab">
+                    <div class="analysis-panel">
+                        <div class="panel-header">
+                            <h2>Executive Summary</h2>
+                            <button class="btn btn-primary" id="run-summary-btn">
+                                <i data-lucide="refresh-cw"></i> Run Analysis
+                            </button>
+                        </div>
+                        <div class="panel-body">
+                            <div class="results-placeholder" id="summary-placeholder">
+                                <i data-lucide="sparkles"></i>
+                                <p>Upload documents in the sidebar, then click <strong>Run Analysis</strong> to generate a comprehensive, source-backed executive summary dashboard.</p>
+                            </div>
+                            <div class="results-output hidden" id="summary-output">
+                                <div class="markdown-body" id="summary-text"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Risk Assessment Tab -->
+                <div class="tab-content" id="risks-tab">
+                    <div class="analysis-panel">
+                        <div class="panel-header">
+                            <h2>Risk Assessment</h2>
+                            <button class="btn btn-danger" id="run-risks-btn">
+                                <i data-lucide="shield-alert"></i> Audit Risks
+                            </button>
+                        </div>
+                        <div class="panel-body">
+                            <div class="results-placeholder" id="risks-placeholder">
+                                <i data-lucide="alert-circle"></i>
+                                <p>Generate audit summaries mapping out operational, financial, legal, and strategic risk factors compiled from source documents.</p>
+                            </div>
+                            <div class="results-output hidden" id="risks-output">
+                                <div class="markdown-body" id="risks-text"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Growth Opportunities Tab -->
+                <div class="tab-content" id="growth-tab">
+                    <div class="analysis-panel">
+                        <div class="panel-header">
+                            <h2>Growth & Opportunities</h2>
+                            <button class="btn btn-success" id="run-growth-btn">
+                                <i data-lucide="zap"></i> Find Catalysts
+                            </button>
+                        </div>
+                        <div class="panel-body">
+                            <div class="results-placeholder" id="growth-placeholder">
+                                <i data-lucide="compass"></i>
+                                <p>Analyze expansion pathways, technology improvements, revenue tailwinds, and M&A opportunities derived from filed strategies.</p>
+                            </div>
+                            <div class="results-output hidden" id="growth-output">
+                                <div class="markdown-body" id="growth-text"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Chat Tab -->
+                <div class="tab-content" id="chat-tab">
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="message system">
+                                <div class="message-bubble">
+                                    <p>Welcome to the Interactive Due Diligence Assistant. Ask any question about your uploaded documents, and I will search the vector database to compile a source-backed response.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-area">
+                            <form id="chat-form" class="chat-form">
+                                <input type="text" id="chat-input" placeholder="Query filings, financials, and contracts (e.g., 'What is the debt maturity schedule?')..." autocomplete="off">
+                                <button type="submit" class="btn btn-primary" id="chat-send-btn">
+                                    <i data-lucide="send"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Citations Panel (Fixed for summary, risks, growth, and chat) -->
+                <div class="citations-panel hidden" id="citations-panel">
+                    <div class="citations-header">
+                        <h3><i data-lucide="bookmark"></i> Sources Used</h3>
+                    </div>
+                    <div class="citations-list" id="citations-list">
+                        <!-- Citations dynamically loaded here -->
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
